@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لیست اظهارات استاندارد قابل بررسی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            padding: 15px;
+            color: #334155;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 15px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #2c3e50 0%, #3d5a80 100%);
+            color: white;
+            padding: 22px 25px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+        
+        .header-subtitle {
+            font-size: 13.5px;
+            opacity: 0.85;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .form-content {
+            padding: 20px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+        
+        .section-header {
+            background: linear-gradient(90deg, #3d5a80 0%, #4a6582 100%);
+            color: white;
+            padding: 12px 18px;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-header i {
+            margin-left: 8px;
+            font-size: 16px;
+        }
+        
+        .section-content {
+            padding: 15px;
+        }
+        
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 13.5px;
+        }
+        
+        .form-table th {
+            background-color: #f1f5f9;
+            padding: 10px 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #1e293b;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        
+        .form-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        
+        .form-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .form-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        .form-table input, .form-table textarea, .form-table select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 13px;
+            transition: all 0.15s;
+            background-color: #fff;
+            color: #334155;
+        }
+        
+        .form-table input:focus, .form-table textarea:focus, .form-table select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-table textarea {
+            min-height: 60px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        
+        .form-table .row-number {
+            text-align: center;
+            font-weight: 600;
+            color: #475569;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            padding: 18px 0 8px;
+            margin-top: 10px;
+        }
+        
+        .close-btn {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 10px 35px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+            box-shadow: 0 3px 8px rgba(231, 76, 60, 0.15);
+        }
+        
+        .close-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(231, 76, 60, 0.2);
+        }
+        
+        .close-btn i {
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 12px;
+            color: #64748b;
+            font-size: 12.5px;
+            padding: 10px;
+            border-top: 1px solid #f1f5f9;
+            background: #f8fafc;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        .form-table tr:hover {
+            background-color: #f0f7ff;
+        }
+        
+        @media (max-width: 768px) {
+            .form-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .container {
+                margin: 10px auto;
+            }
+            
+            .form-content {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 18px 15px;
+            }
+            
+            header h1 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-contract"></i> لیست اظهارات استاندارد قابل بررسی</h1>
+            <div class="header-subtitle">سیستم مدیریت کیفیت - فرم ثبت اظهارات استاندارد و کنترل کیفی</div>
+        </header>
+        
+        <div class="form-content">
+            <!-- بخش اول: اظهارات REJ شده -->
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-ban"></i>
+                     اظهارات REJ شده
+                </div>
+                
+                <div class="section-content">
+                    <table class="form-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">ردیف</th>
+                                <th style="width: 25%;">اظهارات مشتری</th>
+                                <th style="width: 25%;">معیارهای کنترلی</th>
+                                <th style="width: 45%;">توضیحات کارشناس فنی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="row-number">1</td>
+                                <td>
+                                    <input type="text" placeholder="اظهارات مشتری" value="عدم تطابق ابعاد قطعه با استانداردهای تعریف شده">
+                                </td>
+                                <td>
+                                    <input type="text" placeholder="معیارهای کنترلی" value="کنترل ابعادی در مرحله QC با کولیس دیجیتال">
+                                </td>
+                                <td>
+                                    <textarea placeholder="توضیحات کارشناسی">قطعه در بازرسی نهایی رد شده و نیاز به اصلاح دارد</textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="row-number">2</td>
+                                <td>
+                                    <input type="text" placeholder="اظهارات مشتری" value="نقص در پوشش رنگ و وجود حباب‌های هوا">
+                                </td>
+                                <td>
+                                    <input type="text" placeholder="معیارهای کنترلی" value="بازرسی چشمی تحت نور UV و تست چسبندگی رنگ">
+                                </td>
+                                <td>
+                                    <textarea placeholder="توضیحات کارشناسی">پوشش رنگ از استانداردهای کیفی برخوردار نیست و نیاز به اصلاح فرآیند رنگ‌آمیزی دارد</textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="row-number">3</td>
+                                <td>
+                                    <input type="text" placeholder="اظهارات مشتری" value="عدم آب بندی مناسب در دمای بالا">
+                                </td>
+                                <td>
+                                    <input type="text" placeholder="معیارهای کنترلی" value="تست آب بندی در دمای 80 درجه سانتی‌گراد">
+                                </td>
+                                <td>
+                                    <textarea placeholder="توضیحات کارشناسی">قطعه در تست آب بندی در دمای بالا عملکرد قابل قبولی ندارد</textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- بخش دوم: عیوب محدوده عملیاتی -->
+            <div class="section">
+                <div class="section-header">
+                    <i class="fas fa-tools"></i>
+                    عیوب محدوده عملیاتی
+                </div>
+                
+                <div class="section-content">
+                    <table class="form-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">ردیف</th>
+                                <th style="width: 25%;">توضیحات کارشناس فنی</th>
+                                <th style="width: 25%;">معیارهای کنترلی</th>
+                                <th style="width: 45%;">توضیحات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="row-number">1</td>
+                                <td>
+                                    <input type="text" placeholder="توضیحات کارشناس فنی" value="نشتی روغن">
+                                </td>
+                                <td>
+                                    <input type="text" placeholder="معیارهای کنترلی" value="تست استقامت در شرایط شبیه‌سازی شده">
+                                </td>
+                                <td>
+                                    <textarea placeholder="توضیحات"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="row-number">2</td>
+                                <td>
+                                    <input type="text" placeholder="توضیحات کارشناس فنی" value="کمبود روغن موتور">
+                                </td>
+                                <td>
+                                    <input type="text" placeholder="معیارهای کنترلی" value="تست ارتعاشات در فرکانس‌های مختلف">
+                                </td>
+                                <td>
+                                    <textarea placeholder="توضیحات">نیاز به تعویض روغن دارد</textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button class="close-btn">
+                    <i class="fas fa-save"></i>
+                     بستن 
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // اعتبارسنجی فرم و بستن
+        document.querySelector('.close-btn').addEventListener('click', function() {
+            const btn = this;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ذخیره‌سازی...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('اطلاعات با موفقیت ذخیره شد. فرم بسته خواهد شد.');
+                btn.innerHTML = '<i class="fas fa-save"></i> ذخیره و بستن فرم';
+                btn.disabled = false;
+            }, 1000);
+        });
+        
+        // افزودن افکت‌های تعاملی به فیلدها
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = '#3b82f6';
+                this.style.backgroundColor = '#f0f7ff';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.borderColor = '#cbd5e1';
+                this.style.backgroundColor = '';
+            });
+        });
+    </script>
+</body>
+</html>
