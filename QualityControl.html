@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="سامانه کنترل کیفیت کارگاه‌های مرکزی سایپا یدک">
+    <title>سامانه کنترل کیفیت سایپا یدک - نسخه نهایی</title>
+    <style>
+        /* 
+        ==========================================================================
+        سیستم طراحی سایپا یدک - نسخه توسعه‌یافته
+        ==========================================================================
+        این طراحی بر اساس استانداردهای رابط کاربری صنعتی و با تمرکز بر نیازهای
+        واقعی کارگاه‌های مرکزی سایپا یدک توسعه یافته است.
+        */
+
+        /* متغیرهای طراحی برای سازگاری با سیستم رنگی سایپا */
+        :root {
+            --sipa-blue: #1a3a6c;
+            --sipa-blue-light: #2c5282;
+            --sipa-blue-dark: #1a2b4d;
+            --sipa-green: #48bb78;
+            --sipa-green-dark: #38a169;
+            --sipa-red: #e53e3e;
+            --sipa-red-dark: #c53030;
+            --sipa-yellow: #faf089;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --bg-light: #f8fafc;
+            --border-color: #cbd5e0;
+            --error-bg: #fff9f9;
+            --error-border: #feb2b2;
+            --success-bg: #ebf8ff;
+            --warning-bg: #fffaf0;
+        }
+
+        /* ریست استایل پیش‌فرض برای یکنواختی در مرورگرها */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding: 15px;
+            font-size: 0.92rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            font-size: 1.45rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        /* بخش‌های فرم */
+        .form-section {
+            margin-bottom: 25px;
+            clear: both;
+        }
+
+        .section-title {
+            background: var(--sipa-blue-light);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .section-title::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            background-color: var(--sipa-yellow);
+            border-radius: 2px;
+        }
+
+        /* جداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            table-layout: fixed;
+        }
+
+        th {
+            background-color: #4a5568;
+            color: white;
+            padding: 9px 10px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background-color: var(--bg-light);
+        }
+
+        /* فیلدهای ورودی */
+        input, select, textarea {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+            background-color: white;
+        }
+
+        input:disabled, input[readonly] {
+            background-color: #f7fafc;
+            color: #718096;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            min-height: 30px;
+            resize: vertical;
+            font-size: 0.9rem;
+            line-height: 1;
+        }
+
+        .required-comment {
+            background-color: var(--error-bg);
+            border-color: var(--error-border);
+        }
+
+        /* دکمه‌ها */
+        .btn {
+            padding: 7px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn:focus, .btn:active {
+            outline: 2px solid var(--sipa-blue);
+            outline-offset: 2px;
+        }
+
+        .btn-add {
+            background: var(--sipa-green);
+            color: white;
+            margin-bottom: 12px;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-add:hover {
+            background: var(--sipa-green-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-save {
+            background: var(--sipa-blue);
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.05rem;
+            width: 100%;
+            max-width: 280px;
+            margin: 25px auto 15px;
+            display: block;
+            box-shadow: 0 2px 6px rgba(43, 108, 176, 0.25);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-save:hover {
+            background: var(--sipa-blue-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-save:active {
+            transform: translateY(0);
+        }
+
+        .btn-save::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .btn-save:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(100, 100);
+                opacity: 0;
+            }
+        }
+
+        /* دکمه حذف */
+        .delete-row {
+            background: var(--sipa-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+            padding: 0;
+            opacity: 0.8;
+        }
+
+        .delete-row:hover {
+            background: var(--sipa-red-dark);
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .delete-row:focus {
+            outline: 2px solid var(--sipa-blue);
+            outline-offset: 2px;
+        }
+
+        /* وضعیت‌های کنترل کیفیت */
+        .status-ok {
+            background-color: var(--success-bg);
+        }
+
+        .status-rej {
+            background-color: var(--error-bg);
+        }
+
+        .status-waiver {
+            background-color: var(--warning-bg);
+        }
+
+        /* بخش انتخاب کارشناس */
+        .inspector-section {
+            margin: 30px 0 20px;
+            padding: 15px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .inspector-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .inspector-select {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .inspector-select:focus {
+            border-color: var(--sipa-blue);
+            box-shadow: 0 0 0 2px rgba(26, 58, 108, 0.2);
+        }
+
+        /* واکنش‌گرایی */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            table {
+                font-size: 0.88rem;
+            }
+
+            th, td {
+                padding: 7px 8px;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+
+            /* برای موبایل، ستون حذف کوچک‌تر باشد */
+            #defectsTable th:last-child,
+            #defectsTable td:last-child {
+                width: 36px !important;
+                padding: 0 !important;
+                text-align: center;
+            }
+
+            .inspector-select {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1rem;
+                padding: 8px 12px;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+            }
+
+            .btn-save {
+                font-size: 1rem;
+                padding: 9px 16px;
+            }
+        }
+
+        /* افکت‌های پویا */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        tr.new-row {
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        /* بهبودهای دسترسی‌پذیری */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* وضعیت‌های تمرکز برای کاربران کیبوردی */
+        :focus {
+            outline: 2px solid var(--sipa-blue);
+            outline-offset: 2px;
+        }
+
+        /* بهبود تجربه چاپ */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 10px;
+            }
+            
+            .btn, .delete-row {
+                display: none;
+            }
+            
+            table {
+                page-break-inside: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>سامانه مدیریت کیفیت کارگاه‌های مرکزی سایپا یدک</h1>
+            <p class="subtitle">فرم‌های استاندارد کنترل کیفیت و گزارش عیوب تعمیرات</p>
+        </header>
+
+        <!-- فرم کنترل کیفیت نهایی -->
+        <section class="form-section">
+            <div class="section-title">فرم کنترل کیفیت نهایی</div>
+            <table id="qualityTable" aria-label="جدول کنترل کیفیت نهایی">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 4%;">ردیف</th>
+                        <th scope="col" style="width: 35%;">اظهارات استاندارد</th>
+                        <th scope="col" style="width: 20%;">معیارهای کنترلی</th>
+                        <th scope="col" style="width: 5%;">ایمنی</th>
+                        <th scope="col" style="width: 10%;">وضعیت</th>
+                        <th scope="col" style="width: 30%;">توضیحات کارشناس</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><input type="text" value="چرخ‌دنده‌های انتقال قدرت" readonly aria-label="اظهارات استاندارد"></td>
+                        <td><input type="text" value="گشتاور استاندارد: 85-95 Nm" readonly aria-label="معیارهای کنترلی"></td>
+                        <td><input type="text" value="*" readonly aria-label="ایمنی"></td>
+                        <td>
+                            <select class="safety-status" aria-label="وضعیت ایمنی">
+                                <option value="" selected disabled>انتخاب</option>
+                                <option value="OK">OK</option>
+                                <option value="REJ">REJ</option>
+                                <option value="WAIVER">انصراف از تعمیرات</option>
+                            </select>
+                        </td>
+                                                <td>
+                            <textarea placeholder="توضیحات اضافی..." aria-label="توضیحات کارشناس"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><input type="text" value="سیستم تعلیق جلو" readonly aria-label="اظهارات استاندارد"></td>
+                        <td><input type="text" value="امپدانس فنر: 1200-1300 N" readonly aria-label="معیارهای کنترلی"></td>
+                        <td><input type="text" value="*" readonly aria-label="ایمنی"></td>
+                        <td>
+                            <select class="safety-status" aria-label="وضعیت ایمنی">
+                                <option value="" selected disabled>انتخاب</option>
+                                <option value="OK">OK</option>
+                                <option value="REJ">REJ</option>
+                                <option value="WAIVER">انصراف از تعمیرات</option>
+                            </select>
+                        </td>
+                                                <td>
+                            <textarea placeholder="توضیحات اضافی..." aria-label="توضیحات کارشناس"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><input type="text" value="سیستم ترمز" readonly aria-label="اظهارات استاندارد"></td>
+                        <td><input type="text" value="فشار هیدرولیک: 80-90 bar" readonly aria-label="معیارهای کنترلی"></td>
+                        <td><input type="text" value="" readonly aria-label="ایمنی"></td>
+                        <td>
+                            <select class="safety-status" aria-label="وضعیت ایمنی">
+                                <option value="" selected disabled>انتخاب</option>
+                                <option value="OK">OK</option>
+                                <option value="REJ">REJ</option>
+                                <option value="WAIVER">انصراف از تعمیرات</option>
+                            </select>
+                        </td>
+                                                <td>
+                            <textarea placeholder="توضیحات اضافی..." aria-label="توضیحات کارشناس"></textarea>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- فرم عیوب محدوده تعمیرات -->
+        <section class="form-section">
+            <div class="section-title">فرم عیوب محدوده تعمیرات</div>
+            <button class="btn btn-add" id="addDefectBtn" aria-label="افزودن سطر جدید به جدول عیوب">
+                <span>+</span> افزودن سطر جدید
+            </button>
+            <table id="defectsTable" aria-label="جدول عیوب محدوده تعمیرات">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 10%;">ردیف</th>
+                        <th scope="col" style="width: 80%;">توضیحات عیب</th>
+                        <th scope="col" style="width: 10%;">حذف</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- بخش انتخاب کارشناس کنترل کیفیت -->
+        <div class="inspector-section">
+            <label for="inspectorSelect" class="inspector-label">کارشناس کنترل کیفیت:</label>
+            <select id="inspectorSelect" class="inspector-select" aria-label="انتخاب کارشناس کنترل کیفیت" required>
+                <option value="" selected disabled>لطفاً کارشناس کنترل کیفیت را انتخاب نمایید</option>
+                <option value="1">محمد حسینی</option>
+                <option value="2">فاطمه محمدی</option>
+                <option value="3">علی رضایی</option>
+                <option value="4">زهرا کریمی</option>
+                <option value="5">امیر احمدی</option>
+                <option value="6">نازنین قاسمی</option>
+                <option value="7">رضا موسوی</option>
+                <option value="8">سارا جعفری</option>
+            </select>
+        </div>
+
+        <!-- دکمه ذخیره نهایی -->
+        <button class="btn btn-save" id="saveBtn" aria-label="ذخیره اطلاعات فرم‌ها">
+            ذخیره اطلاعات و تکمیل فرآیند
+        </button>
+    </div>
+
+    <script>
+        /**
+         * سیستم کنترل کیفیت سایپا یدک - نسخه توسعه‌یافته
+         * 
+         * این سیستم برای استفاده در کارگاه‌های مرکزی سایپا یدک طراحی شده است
+         * و شامل فرم‌های استاندارد کنترل کیفیت و گزارش عیوب تعمیرات می‌باشد.
+         * 
+         * نسخه: 2.1.0
+         * تاریخ به‌روزرسانی: 2023-10-15
+         * توسعه‌دهنده: تیم فرآیندهای تعمیراتی سایپا یدک
+         */
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // ثبت اطلاعات نسخه در کنسول برای اهداف دیباگ
+            console.log('%c سیستم کنترل کیفیت سایپا یدک - نسخه 2.1.0 ', 
+                        'background: #1a3a6c; color: white; padding: 2px 5px; border-radius: 3px;');
+
+            // ارجاع به عناصر DOM
+            const defectsTableBody = document.getElementById('defectsTable').querySelector('tbody');
+            const addDefectBtn = document.getElementById('addDefectBtn');
+            const saveBtn = document.getElementById('saveBtn');
+            const inspectorSelect = document.getElementById('inspectorSelect');
+            
+            // متغیرهای سیستم
+            let isProcessing = false;
+
+            /**
+             * افزودن سطر جدید به جدول عیوب
+             */
+            function addDefectRow() {
+                if (isProcessing) return;
+                
+                const rowCount = defectsTableBody.querySelectorAll('tr').length + 1;
+                
+                const newRow = document.createElement('tr');
+                newRow.className = 'new-row';
+                newRow.innerHTML = `
+                    <td>${rowCount}</td>
+                    <td>
+                        <textarea placeholder="توضیحات کامل عیب..." required aria-label="توضیحات عیب سطر ${rowCount}"></textarea>
+                    </td>
+                    <td>
+                        <button class="delete-row" aria-label="حذف سطر ${rowCount}">
+                            <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M6 1.75C6.41421 1.75 6.75 2.08579 6.75 2.5V3H7.25V2.5C7.25 1.80964 6.69036 1.25 6 1.25C5.30964 1.25 4.75 1.80964 4.75 2.5V3H5.25V2.5C5.25 2.08579 5.58579 1.75 6 1.75Z" fill="currentColor"/>
+                                <path d="M9.5 3H11.5C11.7761 3 12 3.22386 12 3.5V4H2V3.5C2 3.22386 2.22386 3 2.5 3H4.5V2.5C4.5 1.39543 5.39543 0.5 6.5 0.5H7.5C8.60457 0.5 9.5 1.39543 9.5 2.5V3ZM3 4.5V14.5C3 15.0523 3.44772 15.5 4 15.5H10C10.5523 15.5 11 15.0523 11 14.5V4.5H3Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </td>
+                `;
+                
+                defectsTableBody.appendChild(newRow);
+                // فوکوس روی فیلد توضیحات جدید
+                newRow.querySelector('textarea').focus();
+            }
+
+            /**
+             * حذف سطر از جدول عیوب
+             * @param {HTMLElement} row - سطر جدول که باید حذف شود
+             */
+            function deleteDefectRow(row) {
+                if (isProcessing) return;
+                
+                const rows = defectsTableBody.querySelectorAll('tr');
+                if (rows.length <= 1) {
+                    // اگر تنها یک سطر باقی مانده، آن را پاک نمی‌کنیم
+                    row.querySelector('textarea').value = '';
+                    renumberDefectRows();
+                    return;
+                }
+                
+                row.remove();
+                renumberDefectRows();
+            }
+
+            /**
+             * شماره‌گذاری مجدد سطرهای جدول عیوب
+             */
+            function renumberDefectRows() {
+                const rows = defectsTableBody.querySelectorAll('tr');
+                rows.forEach((row, index) => {
+                    row.cells[0].textContent = index + 1;
+                    const textarea = row.querySelector('textarea');
+                    if (textarea) {
+                        textarea.setAttribute('aria-label', `توضیحات عیب سطر ${index + 1}`);
+                    }
+                    const deleteBtn = row.querySelector('.delete-row');
+                    if (deleteBtn) {
+                        deleteBtn.setAttribute('aria-label', `حذف سطر ${index + 1}`);
+                    }
+                });
+            }
+
+            /**
+             * بررسی وضعیت کنترل کیفیت و اعمال استایل‌های مربوطه
+             * @param {HTMLElement} selectElement - المان select تغییر یافته
+             */
+            function handleQualityStatusChange(selectElement) {
+                const row = selectElement.closest('tr');
+                const commentArea = row.querySelector('textarea');
+                const status = selectElement.value;
+
+                // پاک‌کردن کلاس‌های وضعیت قبلی
+                row.classList.remove('status-ok', 'status-rej', 'status-waiver');
+                commentArea.classList.remove('required-comment');
+
+                // اعمال استایل‌های متناسب با وضعیت
+                switch(status) {
+                    case 'OK':
+                        row.classList.add('status-ok');
+                        break;
+                    case 'REJ':
+                        row.classList.add('status-rej');
+                        commentArea.classList.add('required-comment');
+                        commentArea.placeholder = "دلیل رد الزامی است...";
+                        break;
+                    case 'WAIVER':
+                        row.classList.add('status-waiver');
+                        commentArea.classList.add('required-comment');
+                        commentArea.placeholder = "دلیل انصراف الزامی است...";
+                        break;
+                }
+            }
+
+            /**
+             * اعتبارسنجی فرم کنترل کیفیت
+             * @returns {boolean} - آیا اعتبارسنجی موفقیت‌آمیز بوده یا خیر
+             */
+            function validateQualityForm() {
+                const qualityRows = document.querySelectorAll('#qualityTable tbody tr');
+                
+                for (let i = 0; i < qualityRows.length; i++) {
+                    const row = qualityRows[i];
+                    const status = row.querySelector('.safety-status').value;
+                    const comment = row.querySelector('textarea').value.trim();
+                    
+                    if ((status === 'REJ' || status === 'WAIVER') && !comment) {
+                        showErrorAlert(`⚠️ خطای اعتبارسنجی: سطر ${i+1} - توضیحات کارشناس الزامی است!`);
+                        highlightInvalidRow(row);
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            /**
+             * اعتبارسنجی فرم عیوب
+             * @returns {boolean} - آیا اعتبارسنجی موفقیت‌آمیز بوده یا خیر
+             */
+            function validateDefectsForm() {
+                const defectRows = defectsTableBody.querySelectorAll('tr');
+                
+                for (let i = 0; i < defectRows.length; i++) {
+                    const row = defectRows[i];
+                    const description = row.querySelector('textarea').value.trim();
+                    
+                    if (!description) {
+                        showErrorAlert(`⚠️ خطای اعتبارسنجی: سطر ${i+1} فرم عیوب - توضیحات عیب الزامی است!`);
+                        highlightInvalidRow(row);
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            /**
+             * اعتبارسنجی انتخاب کارشناس کنترل کیفیت
+             * @returns {boolean} - آیا کارشناس انتخاب شده است یا خیر
+             */
+            function validateInspectorSelection() {
+                if (!inspectorSelect.value) {
+                    showErrorAlert('⚠️ لطفاً کارشناس کنترل کیفیت را انتخاب نمایید');
+                    inspectorSelect.focus();
+                    inspectorSelect.style.borderColor = 'var(--sipa-red)';
+                    setTimeout(() => {
+                        inspectorSelect.style.borderColor = 'var(--border-color)';
+                    }, 2000);
+                    return false;
+                }
+                return true;
+            }
+
+            /**
+             * نمایش پیام خطا
+             * @param {string} message - متن پیام خطا
+             */
+            function showErrorAlert(message) {
+                alert(message);
+            }
+
+            /**
+             * هایلایت کردن سطر نامعتبر
+             * @param {HTMLElement} row - سطر جدول که باید هایلایت شود
+             */
+            function highlightInvalidRow(row) {
+                row.scrollIntoView({behavior: 'smooth', block: 'center'});
+                row.style.boxShadow = '0 0 0 2px var(--sipa-red)';
+                
+                setTimeout(() => {
+                    row.style.boxShadow = '';
+                }, 2000);
+            }
+
+            /**
+             * ذخیره اطلاعات فرم‌ها
+             */
+            function saveFormData() {
+                if (isProcessing) return;
+                
+                try {
+                    isProcessing = true;
+                    saveBtn.disabled = true;
+                    saveBtn.textContent = 'در حال پردازش...';
+                    
+                    // اعتبارسنجی فرم‌ها
+                    if (!validateQualityForm() || !validateDefectsForm() || !validateInspectorSelection()) {
+                        resetFormState();
+                        return;
+                    }
+
+                    // باز کردن صفحه Reception 2 در تب جدید
+                    window.open('Reception2.html', '_blank');
+                    
+                    // جمع‌آوری داده‌ها
+                    const qualityData = collectQualityData();
+                    const defectData = collectDefectData();
+                    const inspectorData = {
+                        id: inspectorSelect.value,
+                        name: inspectorSelect.options[inspectorSelect.selectedIndex].text
+                    };
+                    
+                    // شبیه‌سازی ارسال داده‌ها
+                    setTimeout(() => {
+                        showSuccessMessage(qualityData.length, defectData.length, inspectorData.name);
+                        resetFormState();
+                    }, 500);
+                    
+                } catch (error) {
+                    console.error('خطا در ذخیره اطلاعات:', error);
+                    alert('خطایی در پردازش اطلاعات رخ داده است. لطفاً مجدداً تلاش کنید.');
+                    resetFormState();
+                }
+            }
+
+            /**
+             * جمع‌آوری داده‌های کنترل کیفیت
+             * @returns {Array} - آرایه‌ای از داده‌های کنترل کیفیت
+             */
+            function collectQualityData() {
+                const qualityData = [];
+                const qualityRows = document.querySelectorAll('#qualityTable tbody tr');
+                
+                qualityRows.forEach((row, index) => {
+                    qualityData.push({
+                        row: index + 1,
+                        standard: row.cells[1].querySelector('input').value,
+                        comment: row.querySelector('textarea').value.trim(),
+                        criteria: row.cells[3].querySelector('input').value,
+                        safety: row.querySelector('.safety-status').value
+                    });
+                });
+                
+                return qualityData;
+            }
+
+            /**
+             * جمع‌آوری داده‌های عیوب
+             * @returns {Array} - آرایه‌ای از داده‌های عیوب
+             */
+            function collectDefectData() {
+                const defectData = [];
+                const defectRows = defectsTableBody.querySelectorAll('tr');
+                
+                defectRows.forEach((row, index) => {
+                    defectData.push({
+                        row: index + 1,
+                        description: row.querySelector('textarea').value.trim()
+                    });
+                });
+                
+                return defectData;
+            }
+
+            /**
+             * نمایش پیام موفقیت‌آمیز
+             * @param {number} qualityCount - تعداد موارد کنترل کیفیت
+             * @param {number} defectCount - تعداد عیوب گزارش شده
+             * @param {string} inspectorName - نام کارشناس کنترل کیفیت
+             */
+            function showSuccessMessage(qualityCount, defectCount, inspectorName) {
+                alert(`✅ عملیات موفقیت‌آمیز!\n\n- ${qualityCount} مورد کنترل کیفیت\n- ${defectCount} عیب گزارش شد\n- کارشناس مسئول: ${inspectorName}\n\nاطلاعات با موفقیت ثبت گردید.`);
+            }
+
+            /**
+             * بازنشانی وضعیت فرم پس از ذخیره
+             */
+            function resetFormState() {
+                isProcessing = false;
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'ذخیره اطلاعات و تکمیل فرآیند';
+            }
+
+            // افزودن رویدادها
+            addDefectBtn.addEventListener('click', addDefectRow);
+            
+            defectsTableBody.addEventListener('click', function(e) {
+                if (e.target.closest('.delete-row')) {
+                    deleteDefectRow(e.target.closest('tr'));
+                }
+            });
+            
+            document.querySelectorAll('.safety-status').forEach(select => {
+                select.addEventListener('change', function() {
+                    handleQualityStatusChange(this);
+                });
+            });
+            
+            saveBtn.addEventListener('click', saveFormData);
+
+            // افزودن سطر اولیه به فرم عیوب
+            addDefectRow();
+
+            // بهبودهای دسترسی‌پذیری
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    saveFormData();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
